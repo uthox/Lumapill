@@ -1,0 +1,55 @@
+import type { AppRule, Config } from "./types";
+
+const rule = (
+  id: string,
+  name: string,
+  kind: AppRule["kind"],
+  exe: string[],
+  titles: string[],
+  color: string,
+): AppRule => ({ id, name, kind, exe, titles, color, icon: "", enabled: true });
+
+/** Used only before the first answer from Rust (and by the browser preview). Rust owns the real defaults. */
+export const DEFAULT_CONFIG: Config = {
+  version: 1,
+  language: "en",
+  theme: "custom",
+  look: {
+    shape: "pill",
+    width: 160,
+    height: 35,
+    radius: 18,
+    scale: 1,
+    border: "glass",
+    borderBrightness: 0.8,
+    accent: "#8b5cf6",
+    background: "glass",
+    colors: ["#2a1458", "#6d28d9"],
+    angle: 135,
+    flow: false,
+    image: "",
+    imageDim: 0.45,
+    imageBlur: 2,
+    opacity: 0.88,
+    musicSync: false,
+  },
+  apps: [
+    rule("timer", "Timer", "timer", [], [], "#ff9f0a"),
+    rule("obs", "OBS Studio", "app", ["obs64.exe", "obs32.exe"], [], "#5b5f6b"),
+    rule("claude", "Claude", "app", ["claude.exe"], ["Claude"], "#d97757"),
+    rule("chatgpt", "ChatGPT", "app", ["chatgpt.exe"], ["ChatGPT"], "#10a37f"),
+    rule("gemini", "Gemini", "app", ["gemini.exe"], ["Google Gemini", "Gemini -"], "#4f7cff"),
+    rule("music", "Spotify / Music", "media", ["spotify.exe"], [], "#1db954"),
+  ],
+  pinned: "",
+  position: { preset: "center", offsetX: 0, offsetY: 0 },
+  hotkeys: { toggle: "Alt+Q", expand: "Alt+E", playPause: "Alt+Space" },
+  ghostOnAlt: true,
+  hideInFullscreen: true,
+  collapseOnLeave: true,
+  liveToasts: true,
+  clipboardHistory: true,
+  customAvatar: "",
+  notes: "",
+  weatherCity: "",
+};
