@@ -1,0 +1,152 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lumapill — живая капсула для Windows</title>
+<meta name="claude:search" content="Сайт приложения Lumapill для Windows 10 и 11. Живая капсула вверху экрана меняет форму при прокрутке: плеер с текстом песни, командная строка, уведомления и темы, пульт управления, компаньоны. Тёмный фиолетовый дизайн с пружинной анимацией.">
+<style>
+:root{color-scheme:dark;--a:#8b5cf6;--c1:#12121a;--c2:#1d1d2b;--bg:#110c22;--fg:#f4f1ff;--mu:#b4accf}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{color:var(--fg);font:17px/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+.sky{position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 20% 25%,#4c2a9a99,transparent),radial-gradient(35% 35% at 82% 30%,#9c2f6b77,transparent),radial-gradient(45% 40% at 60% 85%,#1b5a8c88,transparent);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(6%,-4%,0) rotate(8deg)}}
+section{min-height:100vh;max-width:980px;margin:auto;padding:260px 22px 110px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:20px}
+h1,h2{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(46px,9vw,108px)}h2{font-size:clamp(34px,5.5vw,62px)}
+p{color:var(--mu);max-width:56ch}
+.r{opacity:0;transform:translateY(34px) scale(.97);transition:opacity .7s,transform .9s cubic-bezier(.2,1.4,.4,1)}
+.r.on{opacity:1;transform:none}
+button,.btn{font:inherit;color:var(--fg);background:#ffffff14;border:1px solid #ffffff26;border-radius:99px;padding:11px 22px;cursor:pointer;text-decoration:none;transition:transform .2s,background .2s}
+button:hover,.btn:hover{transform:translateY(-2px);background:#ffffff26}
+.main{background:var(--fg);color:#160f2c}.main:hover{background:#fff}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+input{font:inherit;width:min(440px,100%);padding:14px 22px;border-radius:99px;border:1px solid #ffffff30;background:#0006;color:var(--fg)}
+.dot{width:38px;height:38px;padding:0;background:var(--d)!important;border:3px solid #ffffff40}
+img{max-width:100%;height:auto;border-radius:18px}
+#isle{position:fixed;z-index:9;left:50%;top:calc(12px + env(safe-area-inset-top,0px));translate:-50% 0;width:220px;height:40px;border-radius:20px;overflow:hidden;contain:strict;cursor:pointer;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 0 0 1px #ffffff2e,0 14px 50px #0008;transition:box-shadow .4s}
+#isle:hover{box-shadow:0 0 0 1px var(--a),0 14px 60px #000a}
+.s{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 18px;white-space:nowrap;opacity:0;visibility:hidden;transform:scale(.85);transition:opacity .2s,transform .35s,visibility .2s}
+.s.on{opacity:1;visibility:visible;transform:none;transition-delay:.08s}
+.col{flex-direction:column;gap:8px}
+.art{width:84px;height:84px;border-radius:18px;background:conic-gradient(from 40deg,#ff5f9e,#6d3bf5,#22d3ee,#ff5f9e)}
+.ly{height:96px;overflow:hidden;text-align:left;font-size:15px}
+.ly div{transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
+.ly span{display:block;height:32px;line-height:32px;color:#ffffff66}.ly .now{color:var(--a);font-weight:700}
+.eq{display:flex;gap:3px;height:18px;align-items:flex-end}
+.eq i{width:3px;height:100%;background:var(--a);transform-origin:bottom;animation:eq .8s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.5s}.eq i:nth-child(3){animation-delay:-.2s}.eq i:nth-child(4){animation-delay:-.7s}
+@keyframes eq{from{transform:scaleY(.2)}}
+big{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.art{width:58px;height:58px}.ly{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;width:100%}
+article,details{background:linear-gradient(160deg,#ffffff17,#ffffff06);border:1px solid #ffffff1f;border-radius:22px;padding:22px;text-align:left}
+article{transition:transform .35s,border-color .35s}article:hover{transform:translateY(-6px);border-color:var(--a)}
+details{width:min(620px,100%);padding:16px 22px}summary{cursor:pointer}
+[aria-pressed=true]{background:var(--fg);color:#160f2c}[aria-pressed=true]:hover{background:#fff}
+input[type=range]{padding:0;accent-color:var(--a);border:0;background:none}meter{width:160px}
+#typed,#answer{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+img{box-shadow:0 30px 80px #0007;border:1px solid #ffffff1f}
+nav{position:fixed;z-index:8;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;translate:-50% 0;display:flex;gap:18px;align-items:center;white-space:nowrap;padding:10px 22px;border-radius:99px;background:#1a1234e6;border:1px solid #ffffff26}
+nav a{color:var(--mu);text-decoration:none}nav a:hover{color:var(--fg)}
+#bar{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:100%;background:var(--a);transform-origin:left;transform:scaleX(0);z-index:10}
+@supports(animation-timeline:scroll()){#bar{animation:grow linear;animation-timeline:scroll()}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+h1{background:linear-gradient(100deg,#fff,var(--a),#ff9ccb,#fff);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 9s linear infinite;padding-bottom:.08em}
+@keyframes shine{to{background-position:-300% 0}}
+[hidden]{display:none!important}
+</style></head><body>
+<div class="sky"></div>
+<div id="isle" role="button" tabindex="0" aria-label="Демо острова: нажмите, чтобы сменить режим">
+ <div class="s on" data-s="clock"><span>🦊</span><b id="clock"></b><span class="eq"><i></i><i></i><i></i><i></i></span></div>
+ <div class="s" data-s="player"><div class="art"></div><div class="ly"><div id="ly"><span></span><span class="now">Огни проплывают мимо</span><span>Город не хочет спать</span><span>Радио играет тихо</span><span>Дорога зовёт вперёд</span><span></span></div></div></div>
+ <div class="s col" data-s="cmd"><b id="typed">timer 5 min</b><span id="answer" style="color:var(--a)">Enter, чтобы выполнить</span></div>
+ <div class="s col" data-s="timer"><big id="time">05:00</big><span id="tl">Таймер не запущен</span></div>
+ <div class="s" data-s="vol">🔊<meter id="m" max="100" value="60"></meter><b id="pc">60%</b></div>
+ <div class="s" data-s="card"><big id="ico">⬇️</big><div><b id="ct">Загрузка завершена</b><br><span id="cd">project.zip</span></div></div>
+</div>
+<i id="bar"></i><nav><b>Lumapill</b><a href="#music">Плеер</a><a class="dlb" href="#get">Скачать</a><a class="gh" hidden>GitHub</a></nav>
+<main>
+<section data-go="clock"><h1 class="r">Lumapill</h1><p class="r">Живая капсула вверху экрана Windows. Раскрывается в плеер, командную строку, напоминания и управление системой. Нажмите на неё.</p><div class="row r"><a class="btn main dlb" href="#get">Скачать</a><a class="btn" href="#music">Посмотреть в деле</a></div></section>
+<section data-go="player" id="music"><h2 class="r">Музыка с текстом в такт</h2><p class="r">Плеер показывает трек и синхронизированные строки песни. Пауза и пуск с любого окна: Alt + Space.</p></section>
+<section data-go="cmd"><h2 class="r">Напишите, и всё готово</h2><p class="r">Alt + S открывает командную строку: таймер, калькулятор, напоминания, поиск. Попробуйте прямо здесь.</p><div class="r row" style="width:100%"><input id="in" aria-label="Команда" placeholder="timer 5 min или 12*7" autocomplete="off"><button type="button" class="main" id="do">Выполнить</button></div><img class="r" src="img/command.webp" width="1100" height="807" loading="lazy" decoding="async" alt="Командная строка, заметки и пульт"></section>
+<section data-go="card"><h2 class="r">Замечает важное</h2><p class="r">Карточка появляется, когда что-то произошло, и сама уходит.</p><div class="row r"><button data-n="⬇️|Загрузка завершена|project.zip">Загрузка</button><button data-n="🔔|Напоминание|Позвонить маме">Напоминание</button><button data-n="💾|Флешка подключена|USB (E:)">Флешка</button><button data-n="📸|Снимок сохранён|В папке «Изображения»">Скриншот</button></div><img class="r" src="img/cards.webp" width="1100" height="715" loading="lazy" decoding="async" alt="Карточки загрузки, напоминания, таймера и флешки"></section>
+<section data-go="clock"><h2 class="r">Под ваш характер</h2><p class="r">В приложении 30 тем, 12 акцентных цветов, 4 формы и 14 компаньонов. Примерьте несколько:</p>
+<div class="row r" id="themes"></div><div class="row r"><button data-shape="pill">Пилюля</button><button data-shape="notch">Чёлка</button><button data-shape="squircle">Сквиркл</button></div>
+<img class="r" src="img/themes.webp" width="1100" height="1164" loading="lazy" decoding="async" alt="Шесть встроенных тем приложения"></section>
+<section data-go="clock"><h2 class="r">Инструменты под рукой</h2><p class="r">Буфер обмена, работа с текстом, захват экрана, погода, лоток для файлов, таймер и секундомер.</p><img class="r" src="img/tools.webp" width="1100" height="807" loading="lazy" decoding="async" alt="Вкладка инструментов"></section>
+<section data-go="vol"><h2 class="r">Пульт без лишних окон</h2><p class="r">Wi-Fi, Bluetooth, тёмная тема, блокировка, загрузка процессора и памяти, громкость каждой программы. Подвигайте ползунок.</p>
+<div class="r row"><button aria-pressed="true">Wi-Fi</button><button aria-pressed="false">Bluetooth</button><button aria-pressed="true">Тёмная тема</button></div><input class="r" type="range" id="vr" value="60" aria-label="Громкость"></section>
+<section data-go="clock"><h2 class="r">Горячие клавиши</h2><p class="r">Нажмите на строку, и капсула покажет, что произойдёт.</p><div class="grid r"><button data-k="next">Alt + E · открыть</button><button data-k="player">Alt + Space · пауза</button><button data-k="cmd">Alt + S · команды</button><button data-k="hide">Alt + Q · скрыть</button></div></section>
+<section data-go="clock"><h2 class="r">Выберите компаньона</h2><p class="r">В приложении 14 оригинальных персонажей. Здесь их эмодзи-дублёры.</p><div class="row r"><button data-pet="💧">Drip</button><button data-pet="🦊">Ember</button><button data-pet="🌵">Spike</button><button data-pet="☄️">Comet</button></div></section>
+<section data-go="clock"><h2 class="r">Четыре дизайна</h2><p class="r">У каждого свой плеер и своё место для вкладок.</p><div class="grid r"><article><b>Жидкое стекло</b><p>Мягкие блики и плотное стекло.</p></article><article><b>Pixel Arcade</b><p>Пиксели и дух игровых автоматов.</p></article><article><b>Hologram</b><p>Светящийся проекционный интерфейс.</p></article><article><b>Paper</b><p>Спокойный бумажный вид.</p></article></div></section>
+<section data-go="clock"><h2 class="r">Ваше остаётся у вас</h2><div class="grid r"><article><b>Заметки и настройки</b><p>Хранятся на вашем компьютере.</p></article><article><b>Буфер обмена</b><p>Только в памяти, не на диске.</p></article><article><b>В сеть уходит</b><p>Название трека, город для погоды и ваши веб-запросы.</p></article></div>
+<details class="r"><summary>Почему ругается SmartScreen?</summary><p>Программа пока не подписана цифровой подписью.</p></details><details class="r"><summary>Не работает горячая клавиша?</summary><p>Возможно, её заняла другая программа, например PowerToys. Клавиши меняются в настройках.</p></details><details class="r"><summary>Как выйти из программы?</summary><p>Через значок в трее.</p></details></section>
+<section data-go="clock" id="get"><h2 class="r">Поставить за минуту</h2><p class="r">Скачайте архив, распакуйте, оставьте WebView2Loader.dll рядом с программой и запустите .exe. Нужны Windows 10 или 11 и WebView2.</p><p class="r">Это ранняя версия без цифровой подписи, поэтому SmartScreen может показать предупреждение.</p><p class="r"><small>Открытый код, лицензия MIT, © 2026 uthox. Основано на идеях Atoll от Fuwni. Проект не связан с Apple и Microsoft.</small></p><a class="btn main dlb r" href="#get">Скачать архив</a><a class="btn gh r" hidden>Исходный код на GitHub</a></section>
+</main>
+<script>
+const OWN='https://github.com/uthox/Lumapill';
+const user=location.hostname.match(/^(.+)\.github\.io$/),proj=location.pathname.split('/')[1];
+const REPO=OWN||(user&&proj&&!proj.endsWith('.html')?`https://github.com/${user[1]}/${proj}`:'');
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),isle=$('#isle');
+if(REPO){const repo=REPO.replace(/\/+$/,''),links=document.querySelectorAll('.dlb'),set=u=>links.forEach(a=>a.href=u);
+ set(repo+'/releases/latest');document.querySelectorAll('.gh').forEach(a=>{a.href=repo;a.hidden=false});
+ fetch(repo.replace('github.com','api.github.com/repos')+'/releases/latest').then(r=>r.ok?r.json():null).then(d=>{
+  const f=d&&(d.assets.find(a=>a.name.endsWith('.zip'))||d.assets[0]);if(f)set(f.browser_download_url)}).catch(()=>{})}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const SIZE={clock:[220,40,20],player:[470,150,34],cmd:[420,104,30],timer:[260,128,40],card:[350,92,30],vol:[300,56,28]};
+let state='clock',shape='pill',cur=[220,40],vel=[0,0],goal=cur,run=0,last=0;
+function tick(t){
+ let dt=Math.min((t-last)/1000,.032);last=t;
+ for(;dt>0;dt-=1/240){const h=Math.min(dt,1/240);for(let i=0;i<2;i++){vel[i]+=(-380*(cur[i]-goal[i])-26*vel[i])/.8*h;cur[i]+=vel[i]*h}}
+ const done=cur.every((v,i)=>Math.abs(v-goal[i])<.3&&Math.abs(vel[i])<3);
+ if(done)cur=[...goal];
+ isle.style.width=cur[0]+'px';isle.style.height=cur[1]+'px';
+ run=done?0:requestAnimationFrame(tick)}
+let hide;
+function go(n){
+ clearTimeout(hide);if(n=='card')hide=setTimeout(go,3500,'clock');
+ state=n;const[w,h,r]=SIZE[n];goal=[Math.min(w,innerWidth-20),h];
+ const R=shape=='squircle'?Math.min(r,14):r;
+ isle.style.borderRadius=shape=='notch'?`0 0 ${R}px ${R}px`:R+'px';
+ isle.style.top=shape=='notch'?'env(safe-area-inset-top,0px)':'';
+ $$('.s').forEach(e=>e.classList.toggle('on',e.dataset.s==n));
+ if(calm){cur=[...goal];isle.style.width=cur[0]+'px';isle.style.height=h+'px'}
+ else if(!run){last=performance.now();run=requestAnimationFrame(tick)}}
+const order=Object.keys(SIZE),next=()=>go(order[(order.indexOf(state)+1)%order.length]);
+isle.onclick=next;isle.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();next()}};
+addEventListener('resize',()=>go(state));
+const spy=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&go(e.target.dataset.go)),{rootMargin:'-55% 0px -44%'});
+$$('section').forEach(s=>spy.observe(s));
+const show=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');show.unobserve(e.target)}}));
+$$('.r').forEach((e,i)=>{e.style.transitionDelay=(i%3)*90+'ms';show.observe(e)});
+let line=0,left=0;
+const fmt=s=>String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const note=(i,t,d)=>{$('#ico').textContent=i;$('#ct').textContent=t;$('#cd').textContent=d};
+function clock(){$('#clock').textContent=left?'⏱ '+fmt(left):new Date().toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})}clock();
+let end=0;
+setInterval(()=>{if(end){left=Math.max(0,Math.ceil((end-Date.now())/1000));$('#time').textContent=fmt(left);
+ if(!left){end=0;$('#tl').textContent='Таймер не запущен';note('⏰','Время вышло','Таймер закончился');go('card')}}clock()},250);
+setInterval(()=>{if(state!='player'||document.hidden)return;line=(line+1)%4;$('#ly').style.transform=`translateY(${-32*line}px)`;$$('#ly span').forEach((s,i)=>s.classList.toggle('now',i==line+1))},1900);
+$('#in').oninput=e=>{go('cmd');$('#typed').textContent=e.target.value||'timer 5 min';$('#answer').textContent='Enter, чтобы выполнить'};
+function exec(){const v=$('#in').value.trim()||'timer 5 min';
+ let m=v.match(/^(?:timer|таймер)\s+(\d{1,3})\s*(s|sec|с|сек|секунд|m|min|м|мин|минут|h|ч|час)?$/i);
+ if(m&&+m[1]){const u=(m[2]||'m')[0].toLowerCase(),sec=m[1]*('sс'.includes(u)?1:'hч'.includes(u)?3600:60);
+  end=Date.now()+sec*1000;left=sec;$('#time').textContent=fmt(sec);$('#tl').textContent='Таймер идёт';return go('timer')}
+ m=v.replace(/,/g,'.').match(/^(-?\d+(?:\.\d+)?)\s*([-+*/])\s*(-?\d+(?:\.\d+)?)$/);
+ go('cmd');$('#typed').textContent=v;
+ if(m){const a=+m[1],b=+m[3],x={'+':a+b,'-':a-b,'*':a*b,'/':a/b}[m[2]];$('#answer').textContent=Number.isFinite(x)?'= '+ +x.toFixed(6):'На ноль делить нельзя'}
+ else $('#answer').textContent='В демо: «таймер 10 сек» или 12*7'}
+$('#do').onclick=exec;$('#in').onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing)exec()};
+$('#vr').oninput=e=>{const v=e.target.value;$('#m').value=v;$('#pc').textContent=v+'%';go('vol')};
+$$('[aria-pressed]').forEach(b=>b.onclick=()=>{const on=b.ariaPressed!='true';b.ariaPressed=on;note('⚙️',b.textContent,on?'Включено':'Выключено');go('card')});
+$$('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k=='hide'){isle.hidden=!isle.hidden;return}isle.hidden=false;k=='next'?next():go(k)});
+$$('[data-pet]').forEach(b=>b.onclick=()=>{$('[data-s=clock] span').textContent=b.dataset.pet;go('clock')});
+let back;
+$$('[data-n]').forEach(b=>b.onclick=()=>{note(...b.dataset.n.split('|'));go('clock');clearTimeout(back);back=setTimeout(()=>go('card'),160)});
+[['Фиолетовая','#8b5cf6','#12121a','#1d1d2b'],['Аврора','#34d399','#06231f','#3730a3'],['Киберпанк','#22d3ee','#120326','#8a1254'],['Лава','#ff7a45','#1f0503','#7f1d1d'],['Сакура','#ffd1e3','#3d1430','#8a3563'],['Золото','#f5c451','#14100a','#3a2c10']].forEach(([n,a,c1,c2])=>{
+ const b=document.createElement('button');b.className='dot';b.title=b.ariaLabel=n;b.style.setProperty('--d',`linear-gradient(135deg,${a},${c2})`);
+ b.onclick=()=>{const s=document.documentElement.style;s.setProperty('--a',a);s.setProperty('--c1',c1);s.setProperty('--c2',c2);go('player')};$('#themes').append(b)});
+$$('[data-shape]').forEach(b=>b.onclick=()=>{shape=b.dataset.shape;go('player')});
+go('clock');
+</script></body></html>
